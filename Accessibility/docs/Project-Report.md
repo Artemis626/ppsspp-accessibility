@@ -30,7 +30,7 @@ Everything added lives in the `Accessibility/` folder. The original emulator's f
 
 ### State
 
-Phases 0 to 3 are done. The hotkeys were tested by the user. The rest of Phase 3 is self-tested but has not yet met real game data in the user's hands. Phase 4 (start-up options, spoken emulator messages, better error messages, text tables, speech through Windows when NVDA is not running) has not been started, apart from a few pieces needed early for testing.
+Phases 0 to 3 are done. The hotkeys were tested by the owner. The rest of Phase 3 is self-tested but has not yet met real game data. Phase 4 (start-up options, spoken emulator messages, better error messages, text tables, speech through Windows when NVDA is not running) has not been started, apart from a few pieces needed early for testing.
 
 ## 3. Part two: the Discovery layer
 
@@ -44,7 +44,7 @@ The Discovery layer does much of the hunt automatically. It watches what the gam
 
 **No reading of pixels, and no text recognition.** The layer never looks at what an image shows. It only knows *which* image was drawn (its address in memory and its rectangle) and *where* it landed on screen. Everything below follows from that.
 
-The user allowed one exception: things that really are pure graphics with no text behind them. It has not been used.
+The owner allowed one exception: things that really are pure graphics with no text behind them. It has not been used.
 
 ### How text is read
 
@@ -99,7 +99,7 @@ Ctrl+Shift+L writes a plain-text report of what the layer knows about the curren
 | Persona 2 Innocent Sin | Dialogue, with some letters missing at first; main menu and options | Not yet | The menus use a letter code of the game's own, which the layer works out by itself. Name entry is not read. |
 | Persona 2 Eternal Punishment (English patch) | Same as Innocent Sin | Not yet | The two games behave almost identically. |
 | Patapon 3 | Speech bubbles and hints, with some letters missing at first | Not yet | Was silent when started after another game; fixed. |
-| Final Fantasy Tactics | Nothing | Nothing | It paints text into a picture and stores it in its own letter code. Set aside by the user. |
+| Final Fantasy Tactics | Nothing | Nothing | It paints text into a picture and stores it in its own letter code. Set aside for now. |
 
 ### Known weaknesses
 
@@ -112,13 +112,13 @@ Ctrl+Shift+L writes a plain-text report of what the layer knows about the curren
 
 ## 4. What comes next
 
-The user chose Persona 2 (both games) as the focus on 2026-11-13, out of personal interest and because what Persona 2 needs is what other games need too.
+Persona 2 (both games) became the focus on 2026-11-13, because what Persona 2 needs is what other games need too.
 
 ### Already done since that choice
 
-- **A search that assumes no letter code** was built on 2026-11-14 ([results](Discovery-OwnLetterCode-Results.md)). It reads Persona 2's menus.
-- **The selected item** was built on 2026-11-15 (section 3 of the [D3 results](Discovery-D3-Results.md)). It is waiting for the user's test.
-- **A per-game profile** was built on 2026-11-15: `accessibility/profiles/<game>.ini`, plain text, described in the [user guide](User-Guide.md). It keeps what the letter-code search learns. It does not cure Persona 2's missing letters, because that game's fonts are caches. It is waiting for the user's test.
+- **A search that assumes no letter code** was built on 2026-11-14. It reads Persona 2's menus.
+- **The selected item** was built on 2026-11-15. It is waiting for the owner's test.
+- **A per-game profile** was built on 2026-11-15: `accessibility/profiles/<game>.ini`, plain text, described in the [user guide](User-Guide.md). It keeps what the letter-code search learns. It does not cure Persona 2's missing letters, because that game's fonts are caches. It is waiting for the owner's test.
 
 ### Not started
 
@@ -126,12 +126,12 @@ The user chose Persona 2 (both games) as the focus on 2026-11-13, out of persona
 2. **Numbers kept but not spoken unasked,** so a script decides what is said. Recommended, not yet approved.
 3. **The cursor, single digits and the map file** (the rest of Phase D3), then the Lua interface to all of it (Phase D4).
 
-Work proceeds one piece at a time, and stops after each piece for the user's test. The history of each piece, with the user's test reports, is in the [work log](Work-Log.md).
+Work proceeds one piece at a time, and stops after each piece for the owner's test.
 
 ## 5. How the work is done
 
-- **Phases, with a stop after each** for the user's test.
-- **Few emulator runs.** The user makes save states and recordings on the screens that matter; they are studied offline. The emulator is run once after a change, to confirm the built program agrees with the offline result.
+- **Phases, with a stop after each** for the owner's test.
+- **Few emulator runs.** The owner makes save states and recordings on the screens that matter; they are studied offline. The emulator is run once after a change, to confirm the built program agrees with the offline result.
 - **Tests without the emulator.** The Discovery core has its own test program (125 checks on 2026-11-16, all passing) that runs in seconds.
 - **The core is emulator-independent.** The part of the Discovery layer that does the thinking includes nothing from PPSSPP, so it can later be attached to another emulator such as RetroArch.
 
@@ -142,7 +142,7 @@ This repository holds only source code and documents. Game data is kept outside 
 - **Disc images** (`.iso`, `.cso`, `.chd`, `.pbp`).
 - **Save states and saves** (`.ppst`, the `memstick` folder).
 - **Recordings,** which contain a copy of the game's memory.
-- **The harness data folder** with the user's states and reports.
+- **The harness data folder** with the save states and reports.
 
 What the repository does contain from games:
 

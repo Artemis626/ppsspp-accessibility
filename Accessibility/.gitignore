@@ -1,3 +1,9 @@
 # The root .gitignore ignores all *.dll files. We ship the unmodified NVDA
 # Controller Client DLL (LGPL 2.1) with the source, so un-ignore it here.
 !ext/nvda/x64/*.dll
+
+# Working notes for Claude sessions: local only, never public. A new public
+# document needs the owner's consent and its own "!docs/NAME.md" line.
+docs/*
+!docs/User-Guide.md
+!docs/Project-Report.md

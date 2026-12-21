@@ -15,10 +15,10 @@ A fork of the PPSSPP PSP emulator that adds Lua scripting designed first for **s
 
 | Phase | What | Status |
 |---|---|---|
-| 0 | Explore the source, write the plan ([docs/Phase0-Plan.md](docs/Phase0-Plan.md)) | Done |
-| 1 | Unmodified build; NVDA speech; spoken PPSSPP menus | Done, tested by the user |
-| 2 | Minimal Lua: script loading, frame callbacks, memory reads, `speak()` | Done, tested by the user |
-| 3 | Memory writes, read/write/execute callbacks, registers, hotkeys, audio cues, joypad | Done. Hotkeys tested by the user; the rest is self-tested and not yet tried on real game data ([testing guide](docs/Phase3-Testing.md)) |
+| 0 | Explore the source, write the plan | Done |
+| 1 | Unmodified build; NVDA speech; spoken PPSSPP menus | Done, tested by the owner |
+| 2 | Minimal Lua: script loading, frame callbacks, memory reads, `speak()` | Done, tested by the owner |
+| 3 | Memory writes, read/write/execute callbacks, registers, hotkeys, audio cues, joypad | Done. Hotkeys tested by the owner; the rest is self-tested and not yet tried on real game data |
 | 4 | Launch options, auto-loading extras, spoken emulator messages, error handling, `.tbl` text tables | Next |
 | 5 | API documentation for modders, example script | Planned |
 
@@ -28,14 +28,14 @@ A separate, larger goal: find a game's text and data automatically, with no OCR 
 
 | Phase | What | Status |
 |---|---|---|
-| D0 | Design ([docs/Discovery-Phase0-Design.md](docs/Discovery-Phase0-Design.md)) | Done, approved |
-| D1 | Harness; system dialogs and the system font library as text ([results and testing](docs/Discovery-D1-Results.md)) | Done, tested by the user. The system font library was then dropped as a goal: no tested game uses it |
-| D2 | Text from a game's own fonts (the "glyph cipher"), measured with the harness ([results and testing](docs/Discovery-D2-Results.md), [recordings and fixes](docs/Discovery-Recording-Results.md)) | First part (games that draw letters one by one) done, tested by the user in Tactics Ogre, Persona 2 and Patapon 3. Second part (games that paint text with CPU code): not started |
-| D2+ | Text in a game's own letter code, such as Persona 2's menus ([results](docs/Discovery-OwnLetterCode-Results.md)) | Built, tested by the user: help lines read, most options silent, some letters skipped |
-| D3 | Cursors, lists, values; the per-game map ([results](docs/Discovery-D3-Results.md)) | Numbers on screen and their records: tested by the user (read and update, but too talkative). The selected item and the per-game profile: built, waiting for the user's test. Single digits, the cursor, lists and the map file: not started |
+| D0 | Design | Done, approved |
+| D1 | Harness; system dialogs and the system font library as text | Done, tested by the owner. The system font library was then dropped as a goal: no tested game uses it |
+| D2 | Text from a game's own fonts (the "glyph cipher"), measured with the harness | First part (games that draw letters one by one) done, tested by the owner in Tactics Ogre, Persona 2 and Patapon 3. Second part (games that paint text with CPU code): not started |
+| D2+ | Text in a game's own letter code, such as Persona 2's menus | Built, tested by the owner: help lines read, most options silent, some letters skipped |
+| D3 | Cursors, lists, values; the per-game map | Numbers on screen and their records: tested by the owner (read and update, but too talkative). The selected item and the per-game profile: built, waiting for the owner's test. Single digits, the cursor, lists and the map file: not started |
 | D4 | Lua integration, confidence reporting, modder documentation | Not started |
 
-The history of the Discovery work, game by game, is in [docs/Work-Log.md](docs/Work-Log.md).
+The history of the Discovery work, game by game, is summed up in the [project report](docs/Project-Report.md).
 
 ### Phase 4 work already done early
 
@@ -85,10 +85,10 @@ Accessibility/
     Api_Discovery.cpp      text.*, discover.* (Discovery layer)
   ext/nvda/                nvdaControllerClient.dll (LGPL 2.1, unmodified)
   ext/miniaudio/           miniaudio.h 0.11.25 (public domain or MIT-0)
-  examples/                Test scripts for the user, one per phase, and the Tactics Ogre example
+  examples/                Manual test scripts, one per phase, and the Tactics Ogre example
   tests/                   Automated self-test scripts
   tools/                   package.ps1 and the test-runner scripts
-  docs/                    The plans, the results of each phase, the user guide, the project report and the work log
+  docs/                    The user guide and the project report
 ```
 
 ## Changes to upstream PPSSPP files
@@ -253,7 +253,7 @@ Each `event.on*` returns an id:
 - `text.locate(string [, max])` returns where a string is stored in game memory: an array of `{addr=, encoding=}`, with encoding `"utf8"` or `"utf16le"`.
 - `discover.survey()` returns `{verdict=, counters=, samples=}`: what the taps have seen in this game.
 - `discover.report()` returns the inspection report as a string and writes it to `accessibility/logs/discovery-report.txt`.
-- `discover.record([seconds [, note]])` records everything the layer sees for that long (default 5, at most 120 seconds) and returns the recording's folder, or `nil` and a reason. `discover.stoprecording()` ends it early. What a recording holds, and how to replay one without the emulator, is in [docs/Discovery-Recording-Results.md](docs/Discovery-Recording-Results.md).
+- `discover.record([seconds [, note]])` records everything the layer sees for that long (default 5, at most 120 seconds) and returns the recording's folder, or `nil` and a reason. `discover.stoprecording()` ends it early. What a recording holds, and how to replay one without the emulator, is described in `Discovery/Core/Recording.h` and under "Automated tests" above.
 - `discover.sprites()` returns every textured rectangle of the last frame, in draw order, for studying how a game draws.
 
 ### Logging

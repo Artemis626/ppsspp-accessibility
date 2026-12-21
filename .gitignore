@@ -166,3 +166,7 @@ PPSSPP_STATE/
 recordings/
 memory-*.bin
 sprites.txt
+
+# [ACCESS] Working notes for Claude sessions: local only, never public.
+/CLAUDE.md
+/AGENTS.md
